@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neoscafe – Prăjitorie Artizanală, Hunedoara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:   #F7F3EE;
+    --warm:    #EDE7DC;
+    --espresso:#1C1410;
+    --roast:   #3D2B1F;
+    --gold:    #A0713A;
+    --gold-lt: #C9924E;
+    --muted:   #7A6B5E;
+    --border:  rgba(60,40,20,.12);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--espresso);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ──────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: .04em;
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-cta {
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .55rem 1.4rem;
+    border: 1px solid var(--espresso);
+    color: var(--espresso);
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .nav-cta:hover { background: var(--espresso); color: var(--cream); }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .hero-text {
+    padding: 8vw 5vw 8vw 5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .hero-label {
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    color: var(--espresso);
+  }
+  .hero-headline em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 38ch;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
+  .btn-primary {
+    display: inline-block;
+    padding: .85rem 2rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--roast); }
+  .btn-ghost {
+    display: inline-block;
+    padding: .85rem 2rem;
+    border: 1px solid var(--espresso);
+    color: var(--espresso);
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-ghost:hover { background: var(--espresso); color: var(--cream); }
+
+  /* ── HERO IMAGE PLACEHOLDER ───────────────────── */
+  .hero-image {
+    background: var(--warm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border-left: 1px solid var(--border);
+    min-height: 500px;
+  }
+  .placeholder-box {
+    width: 90%;
+    height: 85%;
+    background: linear-gradient(160deg, #DDD5C8 0%, #C8BAA8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .placeholder-icon {
+    width: 48px; height: 48px;
+    border: 2px dashed var(--muted);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .placeholder-icon svg { width: 22px; height: 22px; stroke: var(--muted); fill: none; }
+  .placeholder-label {
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .placeholder-desc {
+    font-size: .82rem;
+    color: var(--muted);
+    max-width: 24ch;
+    line-height: 1.5;
+  }
+
+  /* ── SECTION SHARED ───────────────────────────── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+    color: var(--espresso);
+    max-width: 20ch;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 56ch;
+    margin-top: 1.25rem;
+    line-height: 1.75;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  /* ── MISSION BAND ─────────────────────────────── */
+  .mission {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 5rem 5vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .mission .section-label { color: var(--gold-lt); }
+  .mission .section-title { color: var(--cream); max-width: 22ch; }
+  .mission .section-body { color: rgba(247,243,238,.65); max-width: 48ch; }
+  .mission-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    color: var(--gold-lt);
+    line-height: 1;
+  }
+  .stat-desc {
+    font-size: .85rem;
+    color: rgba(247,243,238,.55);
+    margin-top: .5rem;
+    line-height: 1.5;
+  }
+
+  /* ── PRODUCTS GRID ────────────────────────────── */
+  .products { background: var(--cream); }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card {
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(28,20,16,.1);
+  }
+  .product-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--warm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: 1.5rem;
+  }
+  .product-img .placeholder-label { font-size: .72rem; }
+  .product-info { padding: 1.25rem; }
+  .product-origin {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: .5rem;
+  }
+  .product-notes {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: .5rem;
+  }
+  .product-price {
+    font-weight: 500;
+    font-size: .95rem;
+  }
+  .product-roast {
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* NOTE INSET BOXES */
+  .editorial-note {
+    background: #FFF8F0;
+    border: 1.5px dashed var(--gold-lt);
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    font-size: .82rem;
+    color: var(--roast);
+    line-height: 1.6;
+    margin-top: 1rem;
+  }
+  .editorial-note strong { font-weight: 600; }
+
+  /* ── PROCESS ──────────────────────────────────── */
+  .process { background: var(--warm); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .process-step {}
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step-title {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: .5rem;
+  }
+  .step-body {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── AWARDS / CREDIBILITY ─────────────────────── */
+  .credibility {
+    background: var(--cream);
+    text-align: center;
+    padding: 5rem 5vw;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cred-label {
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .cred-item {
+    border: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .cred-big {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: .4rem;
+  }
+  .cred-sub {
+    font-size: .8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── TESTIMONIALS ─────────────────────────────── */
+  .testimonials { background: var(--espresso); padding: 6rem 5vw; }
+  .testimonials .section-label { color: var(--gold-lt); }
+  .testimonials .section-title { color: var(--cream); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .testimonial-card {
+    border: 1px solid rgba(247,243,238,.12);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .testimonial-stars { color: var(--gold-lt); letter-spacing: .12em; font-size: 1rem; }
+  .testimonial-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: rgba(247,243,238,.9);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .testimonial-author {
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(247,243,238,.45);
+  }
+  .testimonial-note-box {
+    border: 1.5px dashed rgba(160,113,58,.55);
+    border-radius: 2px;
+    padding: 1.5rem 2rem;
+    font-size: .82rem;
+    color: rgba(247,243,238,.5);
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  /* ── ABOUT SPLIT ──────────────────────────────── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 540px;
+  }
+  .about-image-col {
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 460px;
+  }
+  .about-text-col {
+    padding: 6rem 5vw;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  /* ── INSTAGRAM STRIP ──────────────────────────── */
+  .instagram { padding: 5rem 5vw; background: var(--warm); }
+  .instagram-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .75rem;
+    margin-top: 2.5rem;
+  }
+  .insta-tile {
+    aspect-ratio: 1;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .insta-tile:hover { opacity: .75; }
+  .insta-tile .placeholder-label { font-size: .68rem; }
+
+  /* ── NEWSLETTER ───────────────────────────────── */
+  .newsletter {
+    background: var(--gold);
+    padding: 5rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .newsletter-copy {}
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: .75rem;
+  }
+  .newsletter-sub {
+    font-size: .95rem;
+    color: rgba(247,243,238,.75);
+    max-width: 42ch;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    min-width: 340px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: .85rem 1.25rem;
+    font-family: var(--font-body);
+    font-size: .9rem;
+    border: none;
+    outline: none;
+    background: rgba(247,243,238,.15);
+    color: var(--cream);
+    border: 1px solid rgba(247,243,238,.35);
+  }
+  .newsletter-form input::placeholder { color: rgba(247,243,238,.5); }
+  .newsletter-form button {
+    padding: .85rem 1.5rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .newsletter-form button:hover { background: var(--roast); }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--espresso);
+    padding: 4rem 5vw 2rem;
+    color: rgba(247,243,238,.5);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(247,243,238,.1);
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: .75rem;
+  }
+  .footer-brand-desc { font-size: .85rem; line-height: 1.7; }
+  .footer-col-title {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+  .footer-links a {
+    font-size: .85rem;
+    color: rgba(247,243,238,.45);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .78rem;
+  }
+
+  /* ── LEAD MAGNET BAND ─────────────────────────── */
+  .lead-magnet-band {
+    background: var(--roast);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 72px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .lead-magnet-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,.018) 18px,
+      rgba(255,255,255,.018) 36px
+    );
+    pointer-events: none;
+  }
+  .lmb-text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .lmb-pill {
+    background: var(--gold);
+    color: var(--cream);
+    font-size: .65rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: .3rem .85rem;
+    white-space: nowrap;
+  }
+  .lmb-copy {
+    font-size: .92rem;
+    color: rgba(247,243,238,.85);
+    line-height: 1.4;
+  }
+  .lmb-copy strong { color: var(--cream); font-weight: 500; }
+  .lmb-cta {
+    background: var(--gold);
+    color: var(--cream);
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .7rem 1.75rem;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .lmb-cta:hover { background: var(--gold-lt); }
+
+  /* ── LEAD MAGNET SECTION ──────────────────────── */
+  .lead-magnet-section {
+    background: var(--warm);
+    padding: 5rem 5vw;
+    border-top: 1px solid var(--border);
+    border-bottom: 4px solid var(--espresso);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .lm-left {}
+  .lm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--espresso);
+    color: var(--gold-lt);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: .45rem 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .lm-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    line-height: 1.18;
+    color: var(--espresso);
+    margin-bottom: 1.25rem;
+  }
+  .lm-headline em { font-style: italic; color: var(--gold); }
+  .lm-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 46ch;
+    margin-bottom: 2rem;
+  }
+  .lm-what {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    margin-bottom: 2.25rem;
+  }
+  .lm-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+  }
+  .lm-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .lm-check svg { width: 11px; height: 11px; stroke: var(--gold-lt); fill: none; stroke-width: 2.5; }
+  .lm-item-text {
+    font-size: .92rem;
+    color: var(--espresso);
+    line-height: 1.55;
+  }
+  .lm-item-text strong { font-weight: 500; }
+
+  /* ── LM RIGHT: the "book" card + form ────────── */
+  .lm-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .lm-card {
+    background: var(--espresso);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .lm-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(160,113,58,.12);
+    pointer-events: none;
+  }
+  .lm-card-tag {
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 1.25rem;
+  }
+  .lm-card-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--cream);
+    line-height: 1.25;
+    margin-bottom: .75rem;
+  }
+  .lm-card-title em { font-style: italic; color: var(--gold-lt); }
+  .lm-card-sub {
+    font-size: .85rem;
+    color: rgba(247,243,238,.55);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .lm-pages {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .lm-page-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .78rem;
+    color: rgba(247,243,238,.5);
+  }
+  .lm-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold-lt);
+    flex-shrink: 0;
+  }
+
+  /* form inside card */
+  .lm-form { display: flex; flex-direction: column; gap: .75rem; }
+  .lm-form input[type="text"],
+  .lm-form input[type="email"] {
+    width: 100%;
+    padding: .85rem 1rem;
+    background: rgba(247,243,238,.07);
+    border: 1px solid rgba(247,243,238,.18);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .lm-form input::placeholder { color: rgba(247,243,238,.3); }
+  .lm-form input:focus { border-color: var(--gold-lt); }
+  .lm-form-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: .88rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+    margin-top: .25rem;
+  }
+  .lm-form-btn:hover { background: var(--gold-lt); }
+  .lm-disclaimer {
+    font-size: .73rem;
+    color: rgba(247,243,238,.3);
+    text-align: center;
+    margin-top: .5rem;
+    line-height: 1.5;
+  }
+  .lm-social-proof {
+    background: var(--espresso);
+    border-top: 1px solid rgba(247,243,238,.08);
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .lm-avatars {
+    display: flex;
+  }
+  .lm-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--espresso);
+    background: var(--roast);
+    margin-left: -8px;
+    font-size: .65rem;
+    font-weight: 500;
+    color: var(--gold-lt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lm-avatar:first-child { margin-left: 0; }
+  .lm-sp-text {
+    font-size: .78rem;
+    color: rgba(247,243,238,.45);
+    line-height: 1.4;
+  }
+  .lm-sp-text strong { color: rgba(247,243,238,.75); font-weight: 500; }
+
+  /* success state */
+  .lm-success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 0 1rem;
+    text-align: center;
+  }
+  .lm-success-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(160,113,58,.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lm-success-icon svg { width: 24px; height: 24px; stroke: var(--gold-lt); fill: none; stroke-width: 2; }
+  .lm-success-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .lm-success-sub {
+    font-size: .85rem;
+    color: rgba(247,243,238,.5);
+    line-height: 1.6;
+    max-width: 32ch;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { display: none; }
+    .mission { grid-template-columns: 1fr; gap: 2.5rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about-image-col { min-height: 300px; }
+    .instagram-strip { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .cred-grid { grid-template-columns: 1fr; max-width: 380px; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .lead-magnet-section { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 560px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .instagram-strip { grid-template-columns: repeat(2, 1fr); }
+    .newsletter { flex-direction: column; }
+    .newsletter-form { min-width: unset; width: 100%; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ NAV -->
+<nav>
+  <a href="#" class="nav-logo">Neoscafe</a>
+  <ul class="nav-links">
+    <li><a href="#cafea">Cafea</a></li>
+    <li><a href="#misiunea">Misiunea noastră</a></li>
+    <li><a href="#proces">Prăjitorie</a></li>
+    <li><a href="#despre">Despre noi</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#cafea" class="nav-cta">Comandă acum</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-text">
+    <p class="hero-label">Prăjitorie artizanală · Hunedoara</p>
+    <h1 class="hero-headline">
+      Cafea prăjită cu<br>
+      <em>know-how de campion mondial</em>,<br>
+      în inima Hunedoarei.
+    </h1>
+    <p class="hero-sub">
+      Singura prăjitorie artizanală din regiune unde fiecare pungă vine cu dată de prăjire garantată, origine transparentă și ghidare reală despre cum s-o prepari acasă.
+    </p>
+    <div class="hero-actions">
+      <a href="#cafea" class="btn-primary">Descoperă cafeaua noastră</a>
+      <a href="#misiunea" class="btn-ghost">Povestea noastră</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="placeholder-box">
+      <div class="placeholder-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <p class="placeholder-label">📸 Foto principal hero</p>
+      <p class="placeholder-desc">Imagine atmosferică: boabe proaspăt prăjite, prăjitoria, sau un ritual de dimineață</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ ANNOUNCEMENT BAR -->
+<div class="lead-magnet-band">
+  <div class="lmb-text">
+    <span class="lmb-pill">Gratuit</span>
+    <p class="lmb-copy">
+      <strong>Ghidul complet pentru acasă</strong> — descoperă de ce cafeaua ta nu iese bine și cum să repari asta în 5 pași simpli.
+    </p>
+  </div>
+  <button class="lmb-cta" onclick="openModal()">
+    Vreau ghidul gratuit →
+  </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ LEAD MAGNET SECTION -->
+<section class="lead-magnet-section" id="lead-magnet">
+
+  <!-- LEFT: argumentație -->
+  <div class="lm-left">
+    <div class="lm-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Ghid gratuit · Exclusiv Neoscafe
+    </div>
+
+    <h2 class="lm-headline">
+      „De ce cafeaua mea<br>nu iese <em>niciodată bine</em><br>acasă?"
+    </h2>
+
+    <p class="lm-sub">
+      Răspunsul nu e aparatura. Nu e că nu știi. E că nimeni nu ți-a explicat vreodată cele 5 greșeli care distrug și o cafea excelentă.<br><br>
+      Noi le-am scris pentru tine — gratuit, fără jargon, aplicabil din prima dimineață.
+    </p>
+
+    <div class="lm-what">
+      <div class="lm-item">
+        <div class="lm-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p class="lm-item-text"><strong>De ce cafeaua din pungă nu miroase ca la cafenea</strong> — și ce scrie pe eticheta pe care nu o citești</p>
+      </div>
+      <div class="lm-item">
+        <div class="lm-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p class="lm-item-text"><strong>Greșeala #1 pe care o fac toți cei cu aparate scumpe</strong> acasă — și cum se rezolvă în 30 de secunde</p>
+      </div>
+      <div class="lm-item">
+        <div class="lm-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p class="lm-item-text"><strong>Cum alegi cafeaua potrivită pentru metoda ta</strong> — espresso, ibric, French Press, filtru</p>
+      </div>
+      <div class="lm-item">
+        <div class="lm-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p class="lm-item-text"><strong>Ce să ceri când cumperi cafea</strong> — 3 întrebări care îți garantează că nu mai ești păcălit de marketing</p>
+      </div>
+      <div class="lm-item">
+        <div class="lm-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p class="lm-item-text"><strong>Bonus: rețeta de preparare preferată a prăjitoriei noastre</strong> — pas cu pas, cu timpi și cantități exacte</p>
+      </div>
+    </div>
+
+    <p style="font-size:.82rem; color:var(--muted); font-style:italic; line-height:1.6;">
+      „Am cumpărat aparate scumpe și tot nu-mi ieșea cafeaua. Acum știu de ce."<br>
+      <span style="font-weight:500; font-style:normal; color:var(--espresso);">— Tipul de client căruia îi este dedicat acest ghid.</span>
+    </p>
+  </div>
+
+  <!-- RIGHT: card cu CTA -->
+  <div class="lm-right">
+    <div class="lm-card">
+      <p class="lm-card-tag">PDF gratuit · Livrare imediată pe email</p>
+      <h3 class="lm-card-title">
+        „5 Greșeli Care Îți<br><em>Distrug Cafeaua</em><br>Acasă"
+      </h3>
+      <p class="lm-card-sub">
+        Ghidul scris de echipa Neoscafe — cu know-how de prăjitorie artizanală și experiența a sute de clienți cărora le-am explicat același lucru față în față.
+      </p>
+
+      <div class="lm-pages">
+        <div class="lm-page-item"><div class="lm-dot"></div>5 greșeli explicate simplu</div>
+        <div class="lm-page-item"><div class="lm-dot"></div>1 rețetă bonus</div>
+        <div class="lm-page-item"><div class="lm-dot"></div>Fără jargon</div>
+        <div class="lm-page-item"><div class="lm-dot"></div>Aplicabil mâine dimineață</div>
+      </div>
+
+      <button class="lm-form-btn" onclick="openModal()" style="width:100%; margin-top:.5rem; font-size:.92rem; padding:1.1rem;">
+        Vreau ghidul gratuit →
+      </button>
+      <p class="lm-disclaimer">
+        Zero spam. Îți trimitem ghidul instant și, din când în când, noutăți din prăjitorie.<br>
+        Te poți dezabona oricând, cu un singur click.
+      </p>
+    </div>
+
+    <!-- SOCIAL PROOF BAR -->
+    <div class="lm-social-proof">
+      <div class="lm-avatars">
+        <div class="lm-avatar">AC</div>
+        <div class="lm-avatar">MR</div>
+        <div class="lm-avatar">DS</div>
+        <div class="lm-avatar">IP</div>
+      </div>
+      <p class="lm-sp-text">
+        <strong>Alătură-te primilor care descoperă diferența.</strong><br>
+        Ghid descărcat deja de pasionați din toată România.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ MODAL FORMULAR -->
+<div id="lm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(28,20,16,.72); backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:1.5rem;">
+  <div style="background:var(--cream); max-width:520px; width:100%; position:relative; animation:modalIn .28s cubic-bezier(.22,1,.36,1);">
+
+    <!-- close -->
+    <button onclick="closeModal()" aria-label="Închide" style="position:absolute; top:1rem; right:1rem; background:none; border:none; cursor:pointer; color:var(--muted); font-size:1.4rem; line-height:1; padding:.25rem .5rem; transition:color .15s;" onmouseenter="this.style.color='var(--espresso)'" onmouseleave="this.style.color='var(--muted)'">✕</button>
+
+    <!-- header -->
+    <div style="background:var(--espresso); padding:2rem 2.25rem 1.75rem;">
+      <p style="font-size:.68rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-lt); margin-bottom:.65rem;">PDF Gratuit · Livrare imediată</p>
+      <h2 id="modal-title" style="font-family:var(--font-display); font-size:1.55rem; color:var(--cream); line-height:1.25; margin-bottom:.5rem;">
+        „5 Greșeli Care Îți<br><em style="color:var(--gold-lt);">Distrug Cafeaua</em> Acasă"
+      </h2>
+      <p style="font-size:.83rem; color:rgba(247,243,238,.5); line-height:1.55;">Completează datele de mai jos și îți trimitem ghidul instant pe email.</p>
+    </div>
+
+    <!-- form body -->
+    <div style="padding:2rem 2.25rem 2.25rem;">
+      <form id="modal-form" onsubmit="handleModalSubmit(event)" style="display:flex; flex-direction:column; gap:.9rem;">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.9rem;">
+          <div>
+            <label style="display:block; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;">Nume</label>
+            <input id="f-nume" type="text" placeholder="Ionescu" required
+              style="width:100%; padding:.75rem 1rem; border:1px solid var(--border); background:#fff; font-family:var(--font-body); font-size:.92rem; color:var(--espresso); outline:none; transition:border-color .2s;"
+              onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div>
+            <label style="display:block; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;">Prenume</label>
+            <input id="f-prenume" type="text" placeholder="Andrei" required
+              style="width:100%; padding:.75rem 1rem; border:1px solid var(--border); background:#fff; font-family:var(--font-body); font-size:.92rem; color:var(--espresso); outline:none; transition:border-color .2s;"
+              onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;">Adresă de email</label>
+          <input id="f-email" type="email" placeholder="andrei@exemplu.ro" required
+            style="width:100%; padding:.75rem 1rem; border:1px solid var(--border); background:#fff; font-family:var(--font-body); font-size:.92rem; color:var(--espresso); outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div>
+          <label style="display:block; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;">Număr de telefon</label>
+          <input id="f-tel" type="tel" placeholder="+40 7XX XXX XXX" required
+            style="width:100%; padding:.75rem 1rem; border:1px solid var(--border); background:#fff; font-family:var(--font-body); font-size:.92rem; color:var(--espresso); outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <!-- error message -->
+        <p id="modal-error" style="display:none; font-size:.8rem; color:#b94a4a; margin-top:-.25rem;"></p>
+
+        <button type="submit" id="modal-btn"
+          style="width:100%; padding:1rem; background:var(--espresso); color:var(--cream); font-family:var(--font-body); font-size:.88rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; transition:background .2s; margin-top:.25rem;">
+          Trimite-mi ghidul gratuit →
+        </button>
+
+        <p style="font-size:.72rem; color:var(--muted); text-align:center; line-height:1.5;">
+          Zero spam. Ne poți contacta oricând la <strong style="color:var(--espresso);"><!-- ✏️ emailul tău --></strong>.<br>
+          Te poți dezabona oricând cu un singur click.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ THANK YOU PAGE (hidden) -->
+<div id="thank-you-page" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--cream); overflow-y:auto;">
+
+  <!-- minimal nav -->
+  <div style="height:64px; border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 5vw;">
+    <span style="font-family:var(--font-display); font-size:1.25rem; color:var(--espresso);">Neoscafe</span>
+  </div>
+
+  <!-- main content -->
+  <div style="max-width:680px; margin:0 auto; padding:5rem 2rem 4rem; text-align:center;">
+
+    <!-- check circle animated -->
+    <div style="width:80px; height:80px; border-radius:50%; background:var(--espresso); display:flex; align-items:center; justify-content:center; margin:0 auto 2.5rem; animation:popIn .45s cubic-bezier(.22,1,.36,1);">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold-lt)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <p style="font-size:.75rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Înregistrare confirmată</p>
+
+    <h1 style="font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem); line-height:1.18; color:var(--espresso); margin-bottom:1.5rem;">
+      Bun venit în lumea<br>cafelei <em style="color:var(--gold);">cu adevărat bune.</em>
+    </h1>
+
+    <p style="font-size:1.05rem; color:var(--muted); line-height:1.75; max-width:50ch; margin:0 auto 1rem;">
+      Ghidul tău gratuit este pe drum. Verifică-ți inboxul în câteva minute — și folderul <strong style="color:var(--espresso);">Spam</strong> dacă nu apare.
+    </p>
+
+    <!-- what happens next -->
+    <div style="background:var(--warm); border:1px solid var(--border); padding:2rem 2.5rem; margin:2.5rem 0; text-align:left;">
+      <p style="font-size:.72rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:1.25rem;">Ce urmează</p>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:flex; gap:1rem; align-items:flex-start;">
+          <div style="flex-shrink:0; width:28px; height:28px; background:var(--espresso); color:var(--gold-lt); font-family:var(--font-display); font-size:.85rem; display:flex; align-items:center; justify-content:center;">1</div>
+          <p style="font-size:.92rem; color:var(--espresso); line-height:1.55;"><strong>Verifică inboxul</strong> — ghidul vine direct pe emailul pe care l-ai dat, în câteva minute.</p>
+        </div>
+        <div style="display:flex; gap:1rem; align-items:flex-start;">
+          <div style="flex-shrink:0; width:28px; height:28px; background:var(--espresso); color:var(--gold-lt); font-family:var(--font-display); font-size:.85rem; display:flex; align-items:center; justify-content:center;">2</div>
+          <p style="font-size:.92rem; color:var(--espresso); line-height:1.55;"><strong>Citește ghidul mâine dimineață</strong> — 10 minute și vei înțelege de ce cafeaua ta nu ieșea bine.</p>
+        </div>
+        <div style="display:flex; gap:1rem; align-items:flex-start;">
+          <div style="flex-shrink:0; width:28px; height:28px; background:var(--espresso); color:var(--gold-lt); font-family:var(--font-display); font-size:.85rem; display:flex; align-items:center; justify-content:center;">3</div>
+          <p style="font-size:.92rem; color:var(--espresso); line-height:1.55;"><strong>Vino să guști diferența</strong> — sau comandă online. Prima cafea cu dată reală de prăjire din viața ta.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- offer nudge -->
+    <div style="background:var(--espresso); padding:2rem 2.5rem; margin-bottom:2.5rem; text-align:left;">
+      <p style="font-size:.72rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-lt); margin-bottom:.75rem;">Cât timp ești aici</p>
+      <p style="font-family:var(--font-display); font-size:1.3rem; color:var(--cream); line-height:1.3; margin-bottom:.75rem;">
+        Descoperă cafelele noastre<br>proaspăt prăjite.
+      </p>
+      <p style="font-size:.85rem; color:rgba(247,243,238,.55); line-height:1.6; margin-bottom:1.5rem;">
+        Fiecare pungă vine cu data exactă de prăjire. Noi nu prăjim pentru stoc — prăjim pentru tine.
+      </p>
+      <a href="#cafea" onclick="closeThankyou()" style="display:inline-block; padding:.85rem 2rem; background:var(--gold); color:var(--cream); font-size:.85rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; transition:background .2s;" onmouseenter="this.style.background='var(--gold-lt)'" onmouseleave="this.style.background='var(--gold)'">
+        Descoperă cafelele →
+      </a>
+    </div>
+
+    <!-- name personalization + social -->
+    <p style="font-size:.85rem; color:var(--muted); margin-bottom:2rem; line-height:1.6;">
+      Urmărește-ne pe <a href="#" style="color:var(--espresso); font-weight:500; text-decoration:none;">Instagram</a> și <a href="#" style="color:var(--espresso); font-weight:500; text-decoration:none;">Facebook</a> pentru a vedea când prăjim loturi noi.
+    </p>
+
+    <p style="font-size:.78rem; color:rgba(28,20,16,.3);">
+      © 2025 Neoscafe – Prăjitorie Artizanală, Hunedoara
+    </p>
+  </div>
+</div>
+
+
+<style>
+@keyframes modalIn {
+  from { opacity:0; transform:translateY(18px) scale(.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(.6); }
+  to   { opacity:1; transform:scale(1); }
+}
+#lm-modal { display:none; }
+#lm-modal.is-open { display:flex; }
+</style>
+
+<script>
+function openModal() {
+  const m = document.getElementById('lm-modal');
+  m.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('f-nume').focus(), 80);
+}
+
+function closeModal() {
+  document.getElementById('lm-modal').classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('lm-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+function handleModalSubmit(e) {
+  e.preventDefault();
+
+  const nume    = document.getElementById('f-nume').value.trim();
+  const prenume = document.getElementById('f-prenume').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const tel     = document.getElementById('f-tel').value.trim();
+  const err     = document.getElementById('modal-error');
+  const btn     = document.getElementById('modal-btn');
+
+  err.style.display = 'none';
+
+  if (!nume || !prenume || !email || !tel) {
+    err.textContent = 'Te rugăm să completezi toate câmpurile.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRx.test(email)) {
+    err.textContent = 'Adresa de email nu pare validă.';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Loading state
+  btn.textContent = 'Se trimite...';
+  btn.disabled = true;
+  btn.style.opacity = '.65';
+
+  // ✏️ INTEGRARE EMAIL MARKETING
+  // Decomentează și adaptează blocul de mai jos pentru platforma ta:
+  //
+  // — BREVO (fostul Sendinblue):
+  // fetch('https://api.brevo.com/v3/contacts', {
+  //   method: 'POST',
+  //   headers: { 'api-key': 'CHEIA_TA_API', 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({
+  //     email, firstName: prenume, lastName: nume,
+  //     attributes: { SMS: tel },
+  //     listIds: [ID_LISTA_TA],
+  //     updateEnabled: true
+  //   })
+  // })
+  //
+  // — MAILCHIMP (via serverless function — nu expune API key în frontend):
+  // fetch('/api/subscribe', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ nume, prenume, email, tel })
+  // })
+
+  // Simulare delay (șterge setTimeout și folosește fetch real în producție)
+  setTimeout(() => {
+    closeModal();
+    document.getElementById('thank-you-page').style.display = 'block';
+    document.body.style.overflow = 'auto';
+    window.scrollTo(0, 0);
+  }, 900);
+}
+
+function closeThankyou() {
+  document.getElementById('thank-you-page').style.display = 'none';
+}
+</script>
+
+<hr class="divider">
+
+
+<!-- ═══════════════════════════════════════════════ MISSION BAND -->
+<div class="mission" id="misiunea">
+  <div>
+    <p class="section-label">De ce Neoscafe</p>
+    <h2 class="section-title">Singura prăjitorie artizanală<br><em>din regiune</em> cu validare la nivel mondial.</h2>
+    <p class="section-body">
+      De la boabă verde la ceașca ta — fiecare pas este controlat de noi, în Hunedoara, cu know-how de campion mondial în prăjit cafea. Nu cumperi un produs de pe raft. Cumperi de la un om care știe, care îți explică și care garantează prospețimea.
+    </p>
+    <div class="editorial-note" style="background:rgba(247,243,238,.07); border-color:rgba(160,113,58,.35); color:rgba(247,243,238,.6); margin-top:2rem;">
+      <strong style="color:var(--gold-lt);">Notă pentru tine:</strong> Adaugă aici 1–2 propoziții concrete despre colaborarea cu campionul mondial: cine este, cum a influențat procesul de prăjire, orice premiu sau recunoaștere publică verificabilă.
+    </div>
+  </div>
+
+  <div class="mission-stats">
+    <div class="stat-item">
+      <div class="stat-number">48h</div>
+      <div class="stat-desc">Maxim de la prăjire până la livrare la tine</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">
+        <!-- ✏️ ÎNLOCUIEȘTE cu numărul real de origini/țări pe care le lucrezi -->
+        ?+
+      </div>
+      <div class="stat-desc">Origini de cafea specialty disponibile</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">
+        <!-- ✏️ ÎNLOCUIEȘTE cu anul în care a fost fondată prăjitoria -->
+        20??
+      </div>
+      <div class="stat-desc">Anul în care am ales să facem lucrurile altfel</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-desc">Prăjire în cantități mici, la comandă</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ PRODUCTS -->
+<section class="products" id="cafea">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Cafeaua noastră</p>
+      <h2 class="section-title">Cafea proaspăt prăjită,<br>cu origine <em>transparentă.</em></h2>
+    </div>
+    <a href="#" class="btn-ghost" style="white-space:nowrap;">Vezi toate cafelele</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="placeholder-icon" style="border-color:#A0713A;">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="#A0713A"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <p class="placeholder-label">📸 Foto produs 1</p>
+        <p class="placeholder-desc" style="font-size:.72rem; text-align:center;">Foto cu punga + boabele</p>
+      </div>
+      <div class="product-info">
+        <p class="product-origin">
+          <!-- ✏️ Țara/Regiunea de origine reală --> Etiopia · Yirgacheffe
+        </p>
+        <h3 class="product-name">
+          <!-- ✏️ Numele real al cafelei --> Numele cafelei
+        </h3>
+        <p class="product-notes">
+          <!-- ✏️ Note de gust reale din fișa produsului tău -->
+          Note de gust: ___ · ___ · ___
+        </p>
+        <div class="product-footer">
+          <span class="product-price">
+            <!-- ✏️ Prețul real --> __ lei / 250g
+          </span>
+          <span class="product-roast">Filter / Espresso</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="placeholder-icon" style="border-color:#A0713A;">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="#A0713A"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <p class="placeholder-label">📸 Foto produs 2</p>
+        <p class="placeholder-desc" style="font-size:.72rem; text-align:center;">Foto cu punga + boabele</p>
+      </div>
+      <div class="product-info">
+        <p class="product-origin">Colombia · Huila</p>
+        <h3 class="product-name">Numele cafelei</h3>
+        <p class="product-notes">Note de gust: ___ · ___ · ___</p>
+        <div class="product-footer">
+          <span class="product-price">__ lei / 250g</span>
+          <span class="product-roast">Espresso</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="placeholder-icon" style="border-color:#A0713A;">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="#A0713A"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <p class="placeholder-label">📸 Foto produs 3</p>
+        <p class="placeholder-desc" style="font-size:.72rem; text-align:center;">Foto cu punga + boabele</p>
+      </div>
+      <div class="product-info">
+        <p class="product-origin">Rwanda · Huye Mountain</p>
+        <h3 class="product-name">Numele cafelei</h3>
+        <p class="product-notes">Note de gust: ___ · ___ · ___</p>
+        <div class="product-footer">
+          <span class="product-price">__ lei / 250g</span>
+          <span class="product-roast">Filter</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="editorial-note">
+    <strong>✏️ Instrucțiune pentru tine:</strong> Înlocuiește fiecare placeholder de produs cu numele real, originea, notele de gust din fișa ta și prețul actual. Adaugă câte produse vrei — grila se adaptează automat pe 3 coloane. Poți adăuga și un badge „Bestseller" sau „Nou" deasupra cardului dacă dorești.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ PROCESS -->
+<section class="process" id="proces">
+  <p class="section-label">Cum lucrăm</p>
+  <h2 class="section-title">De la boabă verde<br>la ceașca <em>ta.</em></h2>
+
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Selecție la sursă</h3>
+      <p class="step-body">
+        <!-- ✏️ Adaugă detalii reale despre cum selectezi cafeaua: cu ce furnizori lucrezi, ce criterii folosești -->
+        [Completează cu procesul tău real de selecție a boabelor verzi — furnizori, criterii de calitate, origini preferate]
+      </p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Prăjire artizanală</h3>
+      <p class="step-body">Prăjim în cantități mici, manual, cu echipament de ultimă generație. Fiecare lot este evaluat și ajustat pentru a scoate ce e mai bun din fiecare origine.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Odihnă și ambalare</h3>
+      <p class="step-body">Lăsăm boabele să degaze natural după prăjire, apoi le ambalăm cu supapă de degajare pentru a-ți garanta prospețimea maximă la deschidere.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">La tine, proaspăt</h3>
+      <p class="step-body">Fiecare pungă are data exactă de prăjire. Livrăm rapid sau poți ridica direct din prăjitorie — unde îți explicăm și cum s-o prepari corect.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:center;">
+    <div class="placeholder-box" style="min-height:300px; width:100%; border:1px solid var(--border);">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">📸 Foto sau video: prăjitoria în acțiune</p>
+      <p class="placeholder-desc">Echipamentul de prăjire, boabele în tambur, procesul — o imagine sau video scurt funcționează excelent</p>
+    </div>
+    <div>
+      <p class="section-label">Prospețimea, garantată</p>
+      <p style="font-family:'Playfair Display',serif; font-size:1.5rem; line-height:1.3; color:var(--espresso); margin-bottom:1rem;">
+        Boabele prăjite pierd până la <em style="color:var(--gold);">70% din aromele volatile</em> în primele 3 săptămâni.
+      </p>
+      <p style="font-size:.92rem; color:var(--muted); line-height:1.75;">
+        De aceea noi nu prăjim în avans pentru stoc. Prăjim la comandă, ambalăm în aceeași zi și livrăm cât mai repede posibil — cu data de prăjire scrisă clar pe fiecare pungă.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ CREDIBILITY -->
+<div class="credibility">
+  <p class="cred-label">Recunoaștere & expertiză</p>
+  <div class="cred-grid">
+    <div class="cred-item">
+      <p class="cred-big">
+        <!-- ✏️ Titlul/numele campionului mondial cu care ai colaborat -->
+        Colaborare cu Campion Mondial
+      </p>
+      <p class="cred-sub">
+        <!-- ✏️ Adaugă detaliile reale: numele campionului, competiția, anul, ce a adus concret în procesul vostru -->
+        [Numele campionului, competiția, anul — adaugă textul real verificabil]
+      </p>
+    </div>
+    <div class="cred-item">
+      <p class="cred-big">
+        <!-- ✏️ Dacă ai premii, certificări sau recunoașteri — adaugă-le -->
+        Prăjitorie Artizanală Certificată
+      </p>
+      <p class="cred-sub">
+        <!-- ✏️ Detalii reale despre certificări, membership în asociații specialty, etc. -->
+        [Certificări reale, asociații, membership SCA sau similar — dacă există]
+      </p>
+    </div>
+    <div class="cred-item">
+      <p class="cred-big">Hunedoara, România</p>
+      <p class="cred-sub">Prima și singura prăjitorie artizanală specialty din regiune, cu livrare în toată țara</p>
+    </div>
+  </div>
+  <div class="editorial-note" style="max-width:680px; margin:2rem auto 0; text-align:left;">
+    <strong>✏️ Instrucțiune pentru tine:</strong> Completează casetele de credibilitate cu informații 100% reale și verificabile. Dacă ai premii, recenzii de presă, apariții media sau parteneriate — acestea merg excelent în această secțiune. Nu adăuga nimic fictiv.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">Ce spun clienții</p>
+  <h2 class="section-title" style="color:var(--cream);">Oameni care au <em style="color:var(--gold-lt);">simțit diferența.</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        <!-- ✏️ Testimonial real — copiază din recenziile Google Maps, Facebook sau direct de la clienți -->
+        „[Copiază aici un review real de la Google Maps sau Facebook — cuvânt cu cuvânt, fără modificări]"
+      </p>
+      <p class="testimonial-author">
+        <!-- ✏️ Prenumele clientului și, dacă vrea, orașul / sursa recenziei -->
+        Prenume C. · Google Maps
+      </p>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        „[Al doilea review real — poate din Facebook sau direct de la un client fidel]"
+      </p>
+      <p class="testimonial-author">Prenume C. · Facebook</p>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        „[Al treilea review real — ideal unul care menționează experiența din magazin sau ghidarea primită]"
+      </p>
+      <p class="testimonial-author">Prenume C. · Google Maps</p>
+    </div>
+  </div>
+
+  <div class="testimonial-note-box" style="margin-top:2rem;">
+    <strong style="color:var(--gold-lt);">📋 Instrucțiune pentru tine:</strong> Înlocuiește fiecare casetă de testimonial cu recenzii reale, preluate integral din Google Maps, Facebook sau alte surse verificabile. Menționează sursa. Nu parafrazezi și nu modifici textul original al clientului. Poți adăuga mai multe carduri sau afișa un rating global (ex. „4.9 din 5 · 47 recenzii Google").
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ ABOUT SPLIT -->
+<div class="about" id="despre">
+  <div class="about-image-col">
+    <div class="placeholder-box" style="height:90%; width:85%;">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">📸 Foto echipa / fondatorul</p>
+      <p class="placeholder-desc">O imagine autentică cu tine sau cu echipa — în prăjitorie, la o cuppare, în magazin</p>
+    </div>
+  </div>
+
+  <div class="about-text-col">
+    <p class="section-label">Povestea noastră</p>
+    <h2 class="section-title">Nu vindem cafea.<br>Construim un <em>ritual.</em></h2>
+    <p class="section-body">
+      <!-- ✏️ Adaugă POVESTEA TĂ REALĂ: cum ai început, de ce Hunedoara, ce te-a inspirat, cine ești -->
+      [Completează cu povestea reală a Neoscafe: fondatorul, motivul pentru care a pornit prăjitoria, ce înseamnă Hunedoara pentru tine și pentru proiect, viziunea pe termen lung.]
+    </p>
+    <p class="section-body">
+      <!-- ✏️ Al doilea paragraf opțional — despre misiunea educativă, comunitate, etc. -->
+      [Paragraf secundar — de ex. despre misiunea de a educa clientul, de a construi o comunitate locală în jurul cafelei specialty]
+    </p>
+    <a href="#contact" class="btn-ghost" style="align-self:flex-start; margin-top:.5rem;">Vino să ne cunoști</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ INSTAGRAM -->
+<section class="instagram">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <p class="section-label">Urmărește-ne pe Instagram</p>
+      <h2 class="section-title">Fiecare zi,<br>o <em>nouă prăjire.</em></h2>
+    </div>
+    <a href="#" class="btn-ghost">@neoscafe</a>
+  </div>
+
+  <div class="instagram-strip">
+    <!-- 5 tile-uri pentru ultimele postări Instagram -->
+    <div class="insta-tile">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">Post IG 1</p>
+    </div>
+    <div class="insta-tile">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">Post IG 2</p>
+    </div>
+    <div class="insta-tile">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">Post IG 3</p>
+    </div>
+    <div class="insta-tile">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">Post IG 4</p>
+    </div>
+    <div class="insta-tile">
+      <div class="placeholder-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <p class="placeholder-label">Post IG 5</p>
+    </div>
+  </div>
+  <div class="editorial-note" style="margin-top:1.5rem;">
+    <strong>✏️ Instrucțiune pentru tine:</strong> Înlocuiește tile-urile cu screenshot-uri sau export-uri din feed-ul tău real de Instagram. Alternativ, poți integra widget-ul oficial Instagram sau un serviciu de tip Elfsight/Smash Balloon dacă vrei actualizare automată.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-copy">
+    <h2 class="newsletter-title">Fii primul care știe când<br>prăjim ceva nou.</h2>
+    <p class="newsletter-sub">Acces devreme la loturi limitate, ghiduri de preparare și noutăți din prăjitorie — direct în inboxul tău.</p>
+  </div>
+  <div>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="adresa ta de email">
+      <button type="submit">Abonează-te</button>
+    </form>
+    <p style="font-size:.75rem; color:rgba(247,243,238,.4); margin-top:.75rem;">
+      <!-- ✏️ Conectează formularul la Mailchimp / Brevo / alt serviciu real de email marketing -->
+      ✏️ Conectează la platforma ta de email marketing (Mailchimp, Brevo etc.)
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">Neoscafe</p>
+      <p class="footer-brand-desc">
+        Prăjitorie artizanală în Hunedoara.<br>
+        Cafea proaspăt prăjită cu know-how de campion mondial.<br><br>
+        <!-- ✏️ Adresă reală -->
+        📍 [Adresa reală a prăjitoriei / magazinului]<br>
+        <!-- ✏️ Program real -->
+        🕐 [Programul real de funcționare]<br>
+        <!-- ✏️ Telefon / email real -->
+        📞 [Telefon]  ·  ✉ [Email]
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Cafea</p>
+      <ul class="footer-links">
+        <li><a href="#">Toate cafelele</a></li>
+        <li><a href="#">Espresso</a></li>
+        <li><a href="#">Filter</a></li>
+        <!-- ✏️ Adaugă categorii reale de produse -->
+        <li><a href="#">Cadouri</a></li>
+        <li><a href="#">Abonamente</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Prăjitorie</p>
+      <ul class="footer-links">
+        <li><a href="#">Povestea noastră</a></li>
+        <li><a href="#">Procesul de prăjire</a></li>
+        <li><a href="#">Ghiduri de preparare</a></li>
+        <li><a href="#">Wholesale / HoReCa</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Urmărește-ne</p>
+      <ul class="footer-links">
+        <!-- ✏️ Adaugă linkuri reale social media -->
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Neoscafe – Prăjitorie Artizanală</span>
+    <span>
+      <!-- ✏️ Adaugă linkuri reale la politici -->
+      <a href="#" style="color:rgba(247,243,238,.35); text-decoration:none; margin-left:1.5rem;">Politică de confidențialitate</a>
+      <a href="#" style="color:rgba(247,243,238,.35); text-decoration:none; margin-left:1.5rem;">Termeni și condiții</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
